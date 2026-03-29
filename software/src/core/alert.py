@@ -1,5 +1,5 @@
-from ..models.plant import Plant, SensorData, Alert
-from datetime import datetime
+from models.plant import Plant, SensorData, Alert
+from datetime import datetime, timezone
 from typing import List, Optional
 
 alert_cooling: dict = {}  # device_id -> last_alert_time
@@ -7,7 +7,7 @@ alert_cooling: dict = {}  # device_id -> last_alert_time
 def check_alerts(plant: Plant, sensor: SensorData) -> List[Alert]:
     """检查是否触发告警"""
     alerts = []
-    now = datetime.now().isoformat()
+    now = datetime.now(timezone.utc).isoformat()
     profile = plant.profile
     
     # 土壤湿度告警

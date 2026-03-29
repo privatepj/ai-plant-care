@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>植物生长分析</title>
+    <style>
+      body { font-family: Arial, "Microsoft YaHei", sans-serif; margin: 24px; }
+      .muted { color: #666; font-size: 12px; }
+      .pill { display: inline-block; padding: 4px 10px; background: #f2f2f2; border-radius: 999px; font-size: 12px; }
+      table { border-collapse: collapse; width: 100%; margin-top: 16px; font-size: 13px; }
+      th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+      th { background: #f6f6f6; text-align: left; }
+      a { color: #2563eb; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <a href="/web/plants/bind">设备-花朵绑定</a>
+      <span class="muted" style="margin-left: 12px;">|</span>
+      <a href="/docs" style="margin-left: 12px;">Swagger</a>
+    </div>
+
+    <h1 style="margin-top: 16px;">植物生长分析</h1>
+    <div class="muted">展示最近一次（或按需生成）的生长快照结果</div>
+
+    <div style="margin-top: 12px;">
+      <span class="pill">{{ plant.name }}</span>
+      <span class="pill" style="margin-left: 8px;">物种: {{ plant.species }}</span>
+      <span class="pill" style="margin-left: 8px;">当前设备: {{ plant.device_id }}</span>
+    </div>
+
+    {% if snapshot %}
+      <h2 style="margin-top: 20px;">最新快照</h2>
+      <table>
+        <tr>
+          <th>健康度</th>
+          <td>
+            {{ snapshot.health_score.overall_score }}
+            <span class="muted">({{ snapshot.health_score.status }})</span>
+          </td>
+        </tr>
+        <tr>
+          <th>成长阶段</th>
+          <td>{{ snapshot.growth_stage_result }}</td>
+        </tr>
+        <tr>
+          <th>趋势摘要</th>
+          <td>
+            土壤湿度均值: {{ snapshot.trend.soil_humidity_avg }}，
+            变化: {{ snapshot.trend.soil_humidity_change }}<br/>
+            光照均值: {{ snapshot.trend.light_lux_avg }}，
+            变化: {{ snapshot.trend.light_lux_change }}
+          </td>
+        </tr>
+      </table>
+      <div class="muted" style="margin-top: 8px;">
+        snapshot_timestamp: {{ snapshot.snapshot_timestamp }}
+      </div>
+    {% else %}
+      <div style="margin-top: 12px;">暂无快照数据。你可以先通过设备上报 telemetry，让系统生成快照。</div>
+    {% endif %}
+
+    <h2 style="margin-top: 20px;">最近快照历史</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>snapshot_timestamp</th>
+          <th>overall_score</th>
+          <th>health_status</th>
+          <th>growth_stage_result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in recent %}
+          <tr>
+            <td>{{ s.snapshot_timestamp }}</td>
+            <td>{{ s.health_score.overall_score }}</td>
+            <td>{{ s.health_score.status }}</td>
+            <td>{{ s.growth_stage_result }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>
+

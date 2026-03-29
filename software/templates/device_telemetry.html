@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设备传感器数据</title>
+    <style>
+      body { font-family: Arial, "Microsoft YaHei", sans-serif; margin: 24px; }
+      table { border-collapse: collapse; width: 100%; margin-top: 16px; font-size: 13px; }
+      th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; }
+      th { background: #f6f6f6; text-align: left; }
+      .muted { color: #666; font-size: 12px; }
+      .pill { display: inline-block; padding: 4px 10px; background: #f2f2f2; border-radius: 999px; font-size: 12px; }
+      a { color: #2563eb; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <a href="/web/plants/bind">设备-花朵绑定</a>
+      <span class="muted" style="margin-left: 12px;">|</span>
+      <a href="/docs" style="margin-left: 12px;">Swagger</a>
+    </div>
+
+    <h1 style="margin-top: 16px;">设备传感器数据</h1>
+    <div class="muted">设备信息</div>
+    <div style="margin-top: 8px;">
+      <span class="pill">{{ device.name }}</span>
+      <span class="pill" style="margin-left: 8px;">{{ device.location }}</span>
+      <span class="pill" style="margin-left: 8px;">状态: {{ device.status }}</span>
+    </div>
+
+    <div class="muted" style="margin-top: 12px;">
+      下面展示最近 {{ limit }} 条历史数据（按时间升序展示）
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>timestamp</th>
+          <th>土壤湿度</th>
+          <th>土壤温度</th>
+          <th>空气温度</th>
+          <th>空气湿度</th>
+          <th>光照(lux)</th>
+          <th>CO2</th>
+          <th>水箱液位</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in history %}
+          <tr>
+            <td>{{ s.timestamp }}</td>
+            <td>{{ s.soil_humidity }}</td>
+            <td>{{ s.soil_temperature }}</td>
+            <td>{{ s.air_temperature }}</td>
+            <td>{{ s.air_humidity }}</td>
+            <td>{{ s.light_lux }}</td>
+            <td>{{ s.co2 }}</td>
+            <td>{{ s.tank_level }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="margin-top: 16px;">
+      <a
+        href="/api/devices/{{ device.id }}/telemetry/export.xlsx?limit={{ limit }}"
+      >导出 Excel</a>
+    </div>
+  </body>
+</html>
+

@@ -1,5 +1,5 @@
-from ..models.plant import Plant, SensorData, ActionLog
-from datetime import datetime
+from models.plant import Plant, SensorData, ActionLog
+from datetime import datetime, timezone
 from typing import List, Optional
 from .health_score import calculate_health_score
 from .alert import check_alerts
@@ -11,7 +11,7 @@ def make_decision(plant: Plant, sensor: SensorData) -> dict:
     
     decisions = []
     profile = plant.profile
-    now = datetime.now()
+    now = datetime.now(timezone.utc)
     
     # 1. 土壤湿度决策
     if sensor.soil_humidity < profile.soil_humidity_min:

@@ -1,4 +1,4 @@
-from ..models.plant import Plant, SensorData
+from models.plant import Plant, SensorData
 import math
 
 def calculate_health_score(plant: Plant, sensor: SensorData) -> dict:

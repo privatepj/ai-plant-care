@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设备-花朵绑定</title>
+    <style>
+      body { font-family: Arial, "Microsoft YaHei", sans-serif; margin: 24px; }
+      table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+      th, td { border: 1px solid #ddd; padding: 10px; vertical-align: top; }
+      th { background: #f6f6f6; text-align: left; }
+      .row-title { font-weight: 600; }
+      .muted { color: #666; font-size: 12px; }
+      .btn { padding: 6px 12px; cursor: pointer; }
+      select { padding: 6px; min-width: 220px; }
+    </style>
+  </head>
+  <body>
+    <h1>设备-花朵绑定</h1>
+    <div class="muted">通过该页面可以把设备持久化绑定到花朵（后端存入 SQLite）。</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>花朵</th>
+          <th>当前设备</th>
+          <th>选择并绑定设备</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for plant in plants %}
+          <tr>
+            <td>
+              <div class="row-title">{{ plant.name }}</div>
+              <div class="muted">{{ plant.species }}</div>
+            </td>
+            <td>{{ plant.device_id }}</td>
+            <td>
+              <form method="post" action="/web/plants/{{ plant.id }}/bind-device">
+                <select name="device_id">
+                  {% for d in devices %}
+                    <option value="{{ d.id }}" {% if d.id == plant.device_id %}selected{% endif %}>
+                      {{ d.name }} ({{ d.location }})
+                    </option>
+                  {% endfor %}
+                </select>
+                <button class="btn" type="submit">绑定</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="margin-top: 16px;">
+      <a href="/docs">查看 Swagger API</a>
+    </div>
+  </body>
+</html>
+

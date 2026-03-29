@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>后台管理总览</title>
+    <style>
+      :root{
+        --bg1:#eafff3;
+        --bg2:#f0fff7;
+        --card-bg: rgba(255,255,255,0.9);
+        --text:#0f5132;
+        --muted:#2f7d5a;
+        --border: rgba(34,197,94,0.22);
+        --border-soft: rgba(34,197,94,0.16);
+        --shadow: 0 10px 26px rgba(16,185,129,0.14);
+        --radius: 18px;
+      }
+
+      body{
+        font-family: Arial, "Microsoft YaHei", sans-serif;
+        margin: 24px;
+        color: var(--text);
+        background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+      }
+
+      h1 { margin: 0 0 10px 0; }
+      .muted { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.45; }
+
+      .grid{
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
+        gap: 22px;
+        margin-top: 18px;
+      }
+
+      .card{
+        border:1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: var(--card-bg);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .row-title{
+        font-weight: 900;
+        margin-bottom: 4px;
+        display:flex;
+        align-items:center;
+        gap: 10px;
+      }
+      .row-title svg{ flex:0 0 auto; }
+
+      .list{
+        display:flex;
+        flex-direction:column;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .item{
+        border:1px solid var(--border-soft);
+        background: rgba(236,253,245,0.58);
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      .item-top{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap: 12px;
+      }
+      .name{
+        font-weight: 900;
+        font-size: 15px;
+      }
+
+      .device-status{
+        display:inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: rgba(236,253,245,0.9);
+        font-size: 12.8px;
+        color: var(--text);
+        white-space:nowrap;
+      }
+
+      .subnote{
+        margin-top: 8px;
+        font-size: 12.8px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .pill-row{
+        display:flex;
+        flex-wrap:wrap;
+        gap: 8px;
+        margin-top: 10px;
+        align-items:center;
+      }
+
+      .badge{
+        display:inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(34,197,94,0.22);
+        background: rgba(236,253,245,0.92);
+        font-size: 12.8px;
+      }
+
+      .sev{
+        display:inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12.8px;
+        border:1px solid transparent;
+      }
+      .sev-critical{ color:#b91c1c; background:#fef2f2; border-color:#fecaca; }
+      .sev-warning{ color:#a16207; background:#fffbeb; border-color:#fde68a; }
+      .sev-info{ color:#0f766e; background:#ecfdf5; border-color:#a7f3d0; }
+
+      .health{
+        display:inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12.8px;
+        border:1px solid rgba(34,197,94,0.22);
+        background: rgba(236,253,245,0.75);
+      }
+      .health-excellent{ background:#dcfce7; border-color:#bbf7d0; color:#166534; }
+      .health-good{ background:#ecfdf5; color:#065f46; }
+      .health-warning{ background:#fefce8; border-color:#fde68a; color:#854d0e; }
+      .health-critical{ background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+
+      a { color: #12853a; text-decoration:none; }
+      a:hover { text-decoration: underline; }
+
+      .small-link{ margin-top: 10px; display:inline-block; font-size: 13px; }
+
+      .empty{
+        display:flex;
+        gap: 10px;
+        align-items:flex-start;
+        padding: 14px;
+        border-radius: 14px;
+        border: 1px dashed rgba(34,197,94,0.25);
+        background: rgba(240,255,247,0.7);
+        color: var(--muted);
+      }
+      .empty .empty-title{ font-weight: 900; color: var(--text); }
+
+      .kv{
+        display:flex;
+        gap: 8px;
+        align-items:center;
+        color: var(--muted);
+        font-size: 12.9px;
+        line-height: 1.6;
+      }
+      .kv svg{ flex:0 0 auto; opacity: 0.95; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>后台管理总览</h1>
+      <div class="muted">无需权限，卡通清新绿色展示设备、植物成长、告警与干预记录的最新状态。</div>
+      <div style="margin-top: 14px;">
+        <a href="/web/plants/bind">设备-花朵绑定</a>
+        <span class="muted" style="margin: 0 10px;">|</span>
+        <a href="/docs">Swagger API</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C8.1 2 5 5.1 5 9c0 5 7 13 7 13s7-8 7-13c0-3.9-3.1-7-7-7Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="9" r="2.5" fill="rgba(34,197,94,0.22)" stroke="rgba(18,133,58,0.95)" stroke-width="2"/>
+          </svg>
+          <span>1. 设备状态</span>
+        </div>
+
+        <div class="list">
+          {% for d in devices %}
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <div class="name">{{ d.name }}</div>
+                  <div class="subnote" style="margin-top:4px; color: var(--muted);">设备ID：{{ d.id }}</div>
+                </div>
+                <span class="device-status">{{ d.status }}</span>
+              </div>
+
+              <div class="pill-row">
+                <span class="kv">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 22s7-4.6 7-11a7 7 0 1 0-14 0c0 6.4 7 11 7 11Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  位置：{{ d.location }}
+                </span>
+                <span class="kv">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="rgba(18,133,58,0.95)" stroke-width="2"/>
+                    <path d="M12 8v4l3 2" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  最后在线：{{ d.last_seen }}
+                </span>
+              </div>
+
+              {% if d.latest_sensor %}
+                <div class="pill-row">
+                  <span class="badge">土壤湿度：{{ d.latest_sensor.soil_humidity }}%</span>
+                  <span class="badge">空气温度：{{ d.latest_sensor.air_temperature }}°C</span>
+                  <span class="badge">光照：{{ d.latest_sensor.light_lux }} lux</span>
+                  <span class="badge" style="margin-right:0;">水箱液位：{{ d.latest_sensor.tank_level }}</span>
+                </div>
+                <div class="small-link">
+                  <a href="/web/devices/{{ d.id }}/telemetry">查看完整数据</a>
+                </div>
+                <div class="subnote">采集时间戳：{{ d.latest_sensor.timestamp }}</div>
+              {% else %}
+                <div class="empty" style="margin-top: 12px;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 22s8-5 8-12a8 8 0 1 0-16 0c0 7 8 12 8 12Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M8 12h8" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <div>
+                    <div class="empty-title">暂无上传数据</div>
+                    <div class="muted" style="margin-top:4px;">设备端开始上报 telemetry 后将自动更新。</div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s-3-4-3-9c0-4 3-7 3-7s3 3 3 7c0 5-3 9-3 9Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 10c-3 0-5 2-6 5 3-1 5-1 7 0" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 10c3 0 5 2 6 5-3-1-5-1-7 0" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>2. 植物成长小卡</span>
+        </div>
+
+        <div class="list">
+          {% for p in plants %}
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <div class="name">{{ p.name }}</div>
+                  <div class="subnote" style="margin-top:4px;">{{ p.species }} · ID：{{ p.id }}</div>
+                </div>
+                <span class="device-status">阶段：{{ p.stage }}</span>
+              </div>
+
+              <div class="pill-row">
+                <span class="badge">绑定设备：{{ p.device_id }}</span>
+              </div>
+
+              {% if p.health %}
+                <div class="pill-row">
+                  <span class="health health-{{ p.health.status }}">健康：{{ p.health.status }}</span>
+                  <span class="badge">健康分：{{ p.health.overall_score }}</span>
+                </div>
+              {% endif %}
+
+              <div class="subnote">
+                {% if p.latest_snapshot %}
+                  成长结论：<b>{{ p.latest_snapshot.growth_stage_result }}</b>
+                  <div style="margin-top:6px;">快照时间：{{ p.latest_snapshot.snapshot_timestamp }}</div>
+                  <div class="small-link">
+                    <a href="/web/plants/{{ p.id }}/growth">查看分析详情</a>
+                  </div>
+                {% else %}
+                  <div class="empty" style="margin-top:10px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 2h9l3 3v17H6V2Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M9 9h6M9 13h6M9 17h4" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                      <div class="empty-title">暂无生长快照</div>
+                      <div class="muted" style="margin-top:4px;">上报数据后自动生成。</div>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 9v4" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="17" r="1.5" fill="rgba(18,133,58,0.55)"/>
+            <path d="M10.3 3.7 2.4 19a2 2 0 0 0 1.8 3h15.6a2 2 0 0 0 1.8-3L13.7 3.7a2 2 0 0 0-3.4 0Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>3. 告警小铃铛</span>
+        </div>
+
+        <div class="pill-row" style="margin-top: 8px;">
+          <span class="badge">临界：{{ severity_counts.critical }}</span>
+          <span class="badge">警告：{{ severity_counts.warning }}</span>
+          <span class="badge" style="margin-right:0;">信息：{{ severity_counts.info }}</span>
+        </div>
+
+        <div class="list">
+          {% if alerts|length == 0 %}
+            <div class="empty">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-5 8-12a8 8 0 1 0-16 0c0 7 8 12 8 12Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8 12h8" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="empty-title">暂无告警</div>
+                <div class="muted" style="margin-top:4px;">当前状态很不错，继续照顾好它。</div>
+              </div>
+            </div>
+          {% endif %}
+
+          {% for a in alerts %}
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <div class="name">{{ a.alert_type }}</div>
+                  <div class="subnote" style="margin-top:4px;">{{ a.plant_id }} · {{ a.device_id }}</div>
+                </div>
+                <span class="sev sev-{{ a.severity }}">{{ a.severity }}</span>
+              </div>
+
+              <div class="pill-row">
+                <span class="badge">触发时间：{{ a.triggered_at }}</span>
+              </div>
+              <div class="subnote" style="margin-top:10px;">{{ a.message }}</div>
+              <div class="pill-row">
+                <span class="badge">当前值：{{ a.value }}</span>
+                <span class="badge" style="margin-right:0;">阈值：{{ a.threshold }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2s7 4 7 10-7 10-7 10S5 18 5 12 12 2 12 2Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-5" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>4. 干预建议小账本</span>
+        </div>
+
+        <div class="list">
+          {% if actions|length == 0 %}
+            <div class="empty">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 2h9l3 3v17H6V2Z" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 9h6M9 13h6M9 17h4" stroke="rgba(18,133,58,0.95)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="empty-title">暂无干预日志</div>
+                <div class="muted" style="margin-top:4px;">上报数据后会自动生成建议与记录。</div>
+              </div>
+            </div>
+          {% endif %}
+
+          {% for x in actions %}
+            <div class="item">
+              <div class="item-top">
+                <div>
+                  <div class="name">{{ x.action_type }}</div>
+                  <div class="subnote" style="margin-top:4px;">{{ x.plant_id }} · {{ x.device_id }}</div>
+                </div>
+                <span class="device-status">建议</span>
+              </div>
+
+              <div class="pill-row">
+                <span class="badge">开始时间：{{ x.start_time }}</span>
+              </div>
+              <div class="subnote" style="margin-top:10px;">触发原因：{{ x.trigger_reason }}</div>
+              <div class="pill-row">
+                <span class="badge">时长：{% if x.duration %}{{ x.duration }}{% else %}—{% endif %}</span>
+                <span class="badge" style="margin-right:0;">结果：{% if x.result %}{{ x.result }}{% else %}—{% endif %}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
